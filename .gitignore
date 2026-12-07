@@ -1,0 +1,10 @@
+.DS_Store
+build/
+DerivedData/
+*.xcarchive
+*.zip
+pariapp/target/
+ChristmasFortune/Libs/iphonesimulator/
+ChristmasFortune/ChristmasFortune.xcodeproj/xcuserdata/
+ChristmasFortune/ChristmasFortune.xcodeproj/project.xcworkspace/xcuserdata/
+signing/
