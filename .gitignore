@@ -3,6 +3,8 @@ build/
 DerivedData/
 *.xcarchive
 *.zip
+*.mp4
+*.mov
 pariapp/target/
 ChristmasFortune/Libs/iphonesimulator/
 ChristmasFortune/ChristmasFortune.xcodeproj/xcuserdata/
