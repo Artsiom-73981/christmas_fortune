@@ -19,7 +19,6 @@
 		55EB055B2D862797D8E0C3BA /* AgeCheck.swift in Sources */ = {isa = PBXBuildFile; fileRef = C99E45933887B9058792CB4C /* AgeCheck.swift */; };
 		58FBA9B485A0FF1C3B4827DE /* Trophies.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8FBBAC5D9C1AEB2683BE05B9 /* Trophies.swift */; };
 		5C81FD2D3E14428B8FD9317D /* Reels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23DEB8DF150E2A85C05023C1 /* Reels.swift */; };
-		5DB45DE6391E91C464CF8291 /* Invite.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0845872BB8CE2D7101DBFD7C /* Invite.swift */; };
 		61CC87B0B2192241587516B8 /* Packets.swift in Sources */ = {isa = PBXBuildFile; fileRef = 247FE9F43CFB096B58963531 /* Packets.swift */; };
 		63FF8140C184C5B25484E6B6 /* AutoSpin.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6A5031852A4AA5197BCCB9C1 /* AutoSpin.swift */; };
 		6532E8FA7FA1D4F65174E246 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 9998C67A43DA8E9CDA4590D9 /* PrivacyInfo.xcprivacy */; };
@@ -27,7 +26,6 @@
 		75ED02D83D30A2CEDFCD206B /* Lobby.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7FDCF8724D94397B79B3A384 /* Lobby.swift */; };
 		774D89BB3485CB599F415204 /* cf_bonus.wav in Resources */ = {isa = PBXBuildFile; fileRef = 7178501B7B25AFFEF9F3A234 /* cf_bonus.wav */; };
 		83EBFF02E4AE58158C9A3AA2 /* Audio.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0AF0DF34EA36CE9A4ADA7FFF /* Audio.swift */; };
-		9170306C1EB25486F5DD4C66 /* Reminders.swift in Sources */ = {isa = PBXBuildFile; fileRef = 17751A048563B66513B2F240 /* Reminders.swift */; };
 		92454E80436F65E54BA8C6CE /* Palette.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6A84C4DF642C6CBA99A3CE58 /* Palette.swift */; };
 		970CFB388E4A89092F02EA8F /* Lingo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2292BFD0FB890CDDF8E8CBB4 /* Lingo.swift */; };
 		9BA6EC35AA3CEF2F843F25A3 /* Curtain.swift in Sources */ = {isa = PBXBuildFile; fileRef = 48FCCCB1F74B1A089F9DEF57 /* Curtain.swift */; };
@@ -44,12 +42,10 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		0845872BB8CE2D7101DBFD7C /* Invite.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Invite.swift; sourceTree = "<group>"; };
 		0AF0DF34EA36CE9A4ADA7FFF /* Audio.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Audio.swift; sourceTree = "<group>"; };
 		0D594DF13282B42DCE6AF6F2 /* Doorman.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Doorman.swift; sourceTree = "<group>"; };
 		1379F3966B4C5AF81058A655 /* cf_lose.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = cf_lose.wav; sourceTree = "<group>"; };
 		1379F45022DAD22510BC7C28 /* Overlays.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Overlays.swift; sourceTree = "<group>"; };
-		17751A048563B66513B2F240 /* Reminders.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Reminders.swift; sourceTree = "<group>"; };
 		1DAAE584AD5A38EFF4B94A15 /* Glue.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Glue.h; sourceTree = "<group>"; };
 		2292BFD0FB890CDDF8E8CBB4 /* Lingo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Lingo.swift; sourceTree = "<group>"; };
 		23DEB8DF150E2A85C05023C1 /* Reels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Reels.swift; sourceTree = "<group>"; };
@@ -93,7 +89,6 @@
 				6A84C4DF642C6CBA99A3CE58 /* Palette.swift */,
 				7D06C46A21829058AA6AA6A5 /* Parts.swift */,
 				6571B87672544FFD3D871B36 /* Pitboss.swift */,
-				17751A048563B66513B2F240 /* Reminders.swift */,
 			);
 			path = Kit;
 			sourceTree = "<group>";
@@ -195,7 +190,6 @@
 				C99E45933887B9058792CB4C /* AgeCheck.swift */,
 				6A5031852A4AA5197BCCB9C1 /* AutoSpin.swift */,
 				48FCCCB1F74B1A089F9DEF57 /* Curtain.swift */,
-				0845872BB8CE2D7101DBFD7C /* Invite.swift */,
 				7FDCF8724D94397B79B3A384 /* Lobby.swift */,
 				1379F45022DAD22510BC7C28 /* Overlays.swift */,
 				3869AC8AE0562CCFEF32081B /* Panels.swift */,
@@ -294,7 +288,6 @@
 				2CE37255B14134729D17FB4C /* Croupier.swift in Sources */,
 				9BA6EC35AA3CEF2F843F25A3 /* Curtain.swift in Sources */,
 				F1BBCDA2042E1BD531ADE86E /* Doorman.swift in Sources */,
-				5DB45DE6391E91C464CF8291 /* Invite.swift in Sources */,
 				FE0973B7A9E3E625D27CB34E /* Lettering.swift in Sources */,
 				970CFB388E4A89092F02EA8F /* Lingo.swift in Sources */,
 				75ED02D83D30A2CEDFCD206B /* Lobby.swift in Sources */,
@@ -308,7 +301,6 @@
 				660FA955A4AB7C1A306FA529 /* Prop.swift in Sources */,
 				C7DEE388CC0F257145E0FF66 /* ReelMatrix.swift in Sources */,
 				5C81FD2D3E14428B8FD9317D /* Reels.swift in Sources */,
-				9170306C1EB25486F5DD4C66 /* Reminders.swift in Sources */,
 				58FBA9B485A0FF1C3B4827DE /* Trophies.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

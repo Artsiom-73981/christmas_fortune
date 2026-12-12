@@ -605,7 +605,6 @@ final class OptionsScreen: PanelScreen {
             (Ph.settingsSound, Pref.sound),
             (Ph.settingsMusic, Pref.music),
             (Ph.settingsHaptics, Pref.haptics),
-            (Ph.settingsNotify, Pref.noticeOn),
         ]
         for (phraseId, flag) in specs {
             let line = UIStackView()
@@ -665,25 +664,12 @@ final class OptionsScreen: PanelScreen {
 
     private func flip(_ flag: UInt32) {
         let on = !hub.has(flag)
-        guard flag == Pref.noticeOn, on else {
-            hub = Bank.toggle(flag, on)
-            apply()
-            return
-        }
-        Reminders.send { [weak self] granted in
-            guard let self else { return }
-            _ = Bank.toggle(Pref.noticeAsked, true)
-            self.hub = Bank.toggle(Pref.noticeOn, granted)
-            if !granted {
-                Ribbon.show(Lingo.line(Ph.settingsNotifyDenied), in: self.view, warn: true)
-            }
-            self.apply()
-        }
+        hub = Bank.toggle(flag, on)
+        apply()
     }
 
     private func apply() {
         Audio.shared.follow(hub.switches)
-        if hub.has(Pref.noticeOn) { Reminders.reschedule(hub) } else { Reminders.clear() }
         render()
     }
 

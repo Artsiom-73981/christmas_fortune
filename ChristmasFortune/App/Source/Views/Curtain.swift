@@ -143,7 +143,7 @@ final class CurtainScreen: Screen {
             },
             {
                 let early = [Prop.artBackdrop, Prop.artFrame, Prop.artFrameBack, Prop.artFrameHold, Prop.artFrameHoldBack,
-                             Prop.artNotice, Prop.artField, Prop.artPlaqueRed, Prop.artPlaquePurple, Prop.artStart,
+                             Prop.artField, Prop.artPlaqueRed, Prop.artPlaquePurple, Prop.artStart,
                              Prop.artSpin, Prop.artHome, Prop.artMenu, Prop.artInfo, Prop.artSound, Prop.artMute,
                              Prop.artAuto, Prop.artTurbo, Prop.artMinus, Prop.artPlus]
                 Lingo.prefetch(early + Prop.artIconList + Prop.artLvlList + Prop.artReelList)
@@ -180,12 +180,7 @@ final class CurtainScreen: Screen {
 
     private func openGame() {
         let hub = Bank.hub()
-        let next: Screen
-        switch (hub.has(Pref.adult), hub.has(Pref.noticeAsked)) {
-        case (false, _): next = AgeScreen()
-        case (true, false): next = InviteScreen()
-        default: next = LobbyScreen()
-        }
+        let next: Screen = hub.has(Pref.adult) ? LobbyScreen() : AgeScreen()
         Pitboss.shared.replace(with: next)
     }
 }

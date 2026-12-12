@@ -13,10 +13,8 @@ enum Matrix {
 enum Pref {
     static let haptics: UInt32 = 0x01
     static let sound: UInt32 = 0x04
-    static let noticeAsked: UInt32 = 0x08
     static let turbo: UInt32 = 0x10
     static let music: UInt32 = 0x20
-    static let noticeOn: UInt32 = 0x40
     static let adult: UInt32 = 0x80
     static let practice: UInt32 = 0x100
 }

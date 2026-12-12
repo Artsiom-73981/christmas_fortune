@@ -51,7 +51,7 @@ final class AgeScreen: Screen {
 
     private func confirm() {
         _ = Bank.toggle(Pref.adult, true)
-        Pitboss.shared.replace(with: InviteScreen())
+        Pitboss.shared.replace(with: LobbyScreen())
     }
 }
 

@@ -412,7 +412,6 @@ final class WheelScreen: PanelScreen {
                               art: Lingo.icon(Icon.gem), in: self.view, button: Lingo.line(Ph.btnCollect))
             }
             self.tick()
-            Reminders.reschedule(Bank.hub())
         }
     }
 }
@@ -783,6 +782,5 @@ final class StreakScreen: PanelScreen {
         bar.pill.set(frame0.wallet.coins - prize)
         bar.pill.set(frame0.wallet.coins, animated: true)
         Ribbon.show(Lingo.put(Ph.streakWon, Lingo.money(prize)), in: view)
-        Reminders.reschedule(Bank.hub())
     }
 }

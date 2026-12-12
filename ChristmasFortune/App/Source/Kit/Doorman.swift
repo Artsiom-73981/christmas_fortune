@@ -40,7 +40,6 @@ final class Usher: UIResponder, UIWindowSceneDelegate {
         Lingo.preload()
         _ = Croupier.shared.send(Call.hello)
         _ = Bank.toggle(Pref.adult, true)
-        _ = Bank.toggle(Pref.noticeAsked, true)
         _ = Bank.toggle(Pref.practice, true)
         _ = Bank.setVolatility(2)
         for row in 0..<Prop.masked.count {
@@ -95,7 +94,6 @@ final class Usher: UIResponder, UIWindowSceneDelegate {
     func sceneDidEnterBackground(_ scene: UIScene) {
         if !Croupier.shared.running { return }
         Croupier.shared.persist(force: true)
-        Reminders.reschedule(Bank.hub())
         Audio.shared.pauseMusic()
     }
 

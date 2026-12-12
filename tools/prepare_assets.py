@@ -83,8 +83,6 @@ def main():
     imageset(ui, "cf_logo", trim(load(EXTRA, "Game_Name.webp")), max_side=512)
     imageset(ui, "cf_load_v", load(EXTRA, "Vertical_Loading_Screen.webp"), opaque=True)
     imageset(ui, "cf_load_h", load(EXTRA, "Horizontal_Loading_Screen.webp"), opaque=True)
-    imageset(ui, "cf_notice", load(EXTRA, "Vertical_Notifications_Screen.webp"), opaque=True)
-    imageset(ui, "cf_notice_h", load(EXTRA, "Horizontal_Notifications_Screen.webp"), opaque=True)
     imageset(ui, "cf_backdrop", load(PLAY, "game_background.webp"), opaque=True, max_side=1400)
 
     # All 5 frame variants from Christmas_Fortune_gameplay_assets (untrimmed so inner coordinates stay exact)
