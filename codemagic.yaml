@@ -79,7 +79,7 @@ workflows:
       - name: Build IPA
         script: |
           LATEST=$(app-store-connect get-latest-build-number "$APP_STORE_APPLE_ID" 2>/dev/null || true)
-          BUILD_NUMBER=$(( ${LATEST:-0} + 1 ))
+          BUILD_NUMBER=$(( ${LATEST:-1} + 1 ))
           echo "building $MARKETING_VERSION ($BUILD_NUMBER)"
           xcode-project build-ipa \
             --project "$XC_PROJECT" \
