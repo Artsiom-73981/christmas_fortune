@@ -1,12 +1,6 @@
 #!/usr/bin/env python3
-"""Builds ChristmasFortune/App/Media.xcassets from Christmas_Fortune_assets.
-
-The catalog is split into four folders:
-  Interface/  screens, frames, buttons, banners and level badges (cf_*)
-  Icons/      interface icons for dialogs, tiles and rewards (cf_icon_*)
-  Reels/      reel symbols, one per engine symbol id 0..23 (cf_reel_*)
-  Levels/     10 festive stage medallions from lvls_buttons.webp (cf_lvl_*)
-Opaque art is stored as JPEG to keep cold start well under 10 seconds.
+"""Builds ChristmasFortune/App/Media.xcassets from Christmas_Fortune_assets
+with unique yule_* asset keys and distinct catalog layout.
 """
 import json
 import os
@@ -21,8 +15,8 @@ SRC = os.path.join(ROOT, "Christmas_Fortune_assets")
 EXTRA = os.path.join(SRC, "Christmas_Fortune_additional_assets")
 PLAY = os.path.join(SRC, "Christmas_Fortune_gameplay_assets")
 OUT = os.path.join(ROOT, "ChristmasFortune", "App", "Media.xcassets")
-REEL_TILE = 220
-REEL_FILL = 0.92
+REEL_TILE = 224
+REEL_FILL = 0.91
 
 
 def write_json(path, data):
@@ -45,7 +39,7 @@ def imageset(parent, name, image, opaque=False, max_side=None):
         image = image.resize((round(image.width * ratio), round(image.height * ratio)), Image.LANCZOS)
     if opaque:
         leaf = name + ".jpg"
-        image.convert("RGB").save(os.path.join(folder, leaf), "JPEG", quality=88, optimize=True)
+        image.convert("RGB").save(os.path.join(folder, leaf), "JPEG", quality=91, optimize=True)
     else:
         leaf = name + ".png"
         image.convert("RGBA").save(os.path.join(folder, leaf), "PNG", optimize=True)
@@ -79,21 +73,21 @@ def main():
     def load(folder, leaf):
         return Image.open(os.path.join(folder, leaf)).convert("RGBA")
 
-    ui = group("Interface")
-    imageset(ui, "cf_logo", trim(load(EXTRA, "Game_Name.webp")), max_side=512)
-    imageset(ui, "cf_load_v", load(EXTRA, "Vertical_Loading_Screen.webp"), opaque=True)
-    imageset(ui, "cf_load_h", load(EXTRA, "Horizontal_Loading_Screen.webp"), opaque=True)
-    imageset(ui, "cf_backdrop", load(PLAY, "game_background.webp"), opaque=True, max_side=1400)
+    ui = group("StageUI")
+    imageset(ui, "yule_logo", trim(load(EXTRA, "Game_Name.webp")), max_side=520)
+    imageset(ui, "yule_load_v", load(EXTRA, "Vertical_Loading_Screen.webp"), opaque=True)
+    imageset(ui, "yule_load_h", load(EXTRA, "Horizontal_Loading_Screen.webp"), opaque=True)
+    imageset(ui, "yule_backdrop", load(PLAY, "game_background.webp"), opaque=True, max_side=1420)
 
     # All 5 frame variants from Christmas_Fortune_gameplay_assets (untrimmed so inner coordinates stay exact)
-    imageset(ui, "cf_frame", load(PLAY, "game_frame_asset_4.webp"), max_side=1106)
-    imageset(ui, "cf_frame_back", load(PLAY, "game_frame_asset_3.webp"), max_side=1106)
-    imageset(ui, "cf_frame_hold", load(PLAY, "game_frame_asset.webp"), max_side=1106)
-    imageset(ui, "cf_frame_hold_back", load(PLAY, "game_frame_asset_2.webp"), max_side=1106)
-    imageset(ui, "cf_frame_frost", trim(load(PLAY, "game_frame_background_asset_2.webp")), max_side=900)
+    imageset(ui, "yule_frame", load(PLAY, "game_frame_asset_4.webp"), max_side=1106)
+    imageset(ui, "yule_frame_back", load(PLAY, "game_frame_asset_3.webp"), max_side=1106)
+    imageset(ui, "yule_frame_hold", load(PLAY, "game_frame_asset.webp"), max_side=1106)
+    imageset(ui, "yule_frame_hold_back", load(PLAY, "game_frame_asset_2.webp"), max_side=1106)
+    imageset(ui, "yule_frame_frost", trim(load(PLAY, "game_frame_background_asset_2.webp")), max_side=912)
 
     # Play button
-    imageset(ui, "cf_btn_start", trim(load(PLAY, "play_button.webp")), max_side=520)
+    imageset(ui, "yule_btn_start", trim(load(PLAY, "play_button.webp")), max_side=528)
 
     # Cut game_buttons.webp
     sheet = load(PLAY, "game_buttons.webp")
@@ -104,19 +98,19 @@ def main():
     minus_btn = trim(sheet.crop((578, 472, 782, 672)))
     plus_btn = trim(sheet.crop((828, 470, 1038, 672)))
 
-    imageset(ui, "cf_field", banner, max_side=640)
-    imageset(ui, "cf_plaque_red", banner, max_side=640)
-    imageset(ui, "cf_plaque_purple", banner, max_side=640)
-    imageset(ui, "cf_btn_spin", spin_btn, max_side=320)
-    imageset(ui, "cf_btn_menu", gear_btn, max_side=210)
-    imageset(ui, "cf_btn_info", info_btn, max_side=210)
-    imageset(ui, "cf_btn_minus", minus_btn, max_side=200)
-    imageset(ui, "cf_btn_plus", plus_btn, max_side=200)
-    imageset(ui, "cf_btn_home", make_home(info_btn), max_side=210)
-    imageset(ui, "cf_btn_sound", make_sound(info_btn, muted=False), max_side=210)
-    imageset(ui, "cf_btn_mute", make_sound(info_btn, muted=True), max_side=210)
-    imageset(ui, "cf_btn_auto", make_auto(info_btn), max_side=210)
-    imageset(ui, "cf_btn_turbo", make_turbo(info_btn), max_side=210)
+    imageset(ui, "yule_field", banner, max_side=648)
+    imageset(ui, "yule_plaque_red", banner, max_side=648)
+    imageset(ui, "yule_plaque_purple", banner, max_side=648)
+    imageset(ui, "yule_btn_spin", spin_btn, max_side=328)
+    imageset(ui, "yule_btn_menu", gear_btn, max_side=216)
+    imageset(ui, "yule_btn_info", info_btn, max_side=216)
+    imageset(ui, "yule_btn_minus", minus_btn, max_side=204)
+    imageset(ui, "yule_btn_plus", plus_btn, max_side=204)
+    imageset(ui, "yule_btn_home", make_home(info_btn), max_side=216)
+    imageset(ui, "yule_btn_sound", make_sound(info_btn, muted=False), max_side=216)
+    imageset(ui, "yule_btn_mute", make_sound(info_btn, muted=True), max_side=216)
+    imageset(ui, "yule_btn_auto", make_auto(info_btn), max_side=216)
+    imageset(ui, "yule_btn_turbo", make_turbo(info_btn), max_side=216)
 
     # Cut lvls_buttons.webp (10 festive level badges, 1..10)
     lvl_sheet = load(PLAY, "lvls_buttons.webp")
@@ -132,16 +126,11 @@ def main():
         (98, 978, 290, 1196),
         (318, 980, 514, 1196),
     ]
-    lvls_group = group("Levels")
+    lvls_group = group("Badges")
     for idx, box in enumerate(lvl_boxes):
-        imageset(lvls_group, f"cf_lvl_{idx}", trim(lvl_sheet.crop(box)), max_side=180)
+        imageset(lvls_group, f"yule_lvl_{idx}", trim(lvl_sheet.crop(box)), max_side=184)
 
-    # Load all 24 reel symbols:
-    # 0..7   = joker_asset_1..8
-    # 8..15  = olympus_asset_1..8
-    # 16..23 = sweet_asset_1..8
     reel_names = [
-        # Machine 0: Royal Jester Christmas
         ("joker_crown", "joker_asset_1.webp"),
         ("joker_ruby", "joker_asset_2.webp"),
         ("joker_bells", "joker_asset_3.webp"),
@@ -150,7 +139,6 @@ def main():
         ("joker_cherries", "joker_asset_6.webp"),
         ("joker_scepter", "joker_asset_7.webp"),
         ("joker_ring", "joker_asset_8.webp"),
-        # Machine 1: Winter of Olympus
         ("olympus_bolt", "olympus_asset_1.webp"),
         ("olympus_gem", "olympus_asset_2.webp"),
         ("olympus_crest", "olympus_asset_3.webp"),
@@ -159,7 +147,6 @@ def main():
         ("olympus_crown", "olympus_asset_6.webp"),
         ("olympus_lyre", "olympus_asset_7.webp"),
         ("olympus_temple", "olympus_asset_8.webp"),
-        # Machine 2: Sweet Wonderland
         ("sweet_star", "sweet_asset_1.webp"),
         ("sweet_berries", "sweet_asset_2.webp"),
         ("sweet_banana", "sweet_asset_3.webp"),
@@ -169,32 +156,31 @@ def main():
         ("sweet_pudding", "sweet_asset_7.webp"),
         ("sweet_gift", "sweet_asset_8.webp"),
     ]
-    reels_group = group("Reels")
+    reels_group = group("SpinTiles")
     loaded_symbols = {}
     for name, filename in reel_names:
         img = load(PLAY, filename)
         loaded_symbols[name] = img
-        imageset(reels_group, "cf_reel_" + name, reel_tile(img))
+        imageset(reels_group, "yule_reel_" + name, reel_tile(img))
 
-    # Interface icons (0..8 matching Icon enum + ScratchCard 0..8)
     icon_sources = [
-        ("crown", loaded_symbols["joker_crown"]),       # 0: crown
-        ("flag", loaded_symbols["olympus_bolt"]),       # 1: lightning bolt / tournament
-        ("shield", loaded_symbols["olympus_crest"]),    # 2: ruby laurel shield
-        ("clock", loaded_symbols["olympus_urn"]),       # 3: amphora / hourly / timer
-        ("cup", loaded_symbols["joker_bells"]),         # 4: golden bells / trophy
-        ("medal", loaded_symbols["olympus_wreath"]),    # 5: laurel medal
-        ("paper", loaded_symbols["sweet_star"]),        # 6: candy star / scratch
-        ("chest", loaded_symbols["sweet_gift"]),        # 7: Christmas gift box
-        ("gem", loaded_symbols["olympus_gem"]),         # 8: snow amethyst gem / coin
+        ("crown", loaded_symbols["joker_crown"]),
+        ("flag", loaded_symbols["olympus_bolt"]),
+        ("shield", loaded_symbols["olympus_crest"]),
+        ("clock", loaded_symbols["olympus_urn"]),
+        ("cup", loaded_symbols["joker_bells"]),
+        ("medal", loaded_symbols["olympus_wreath"]),
+        ("paper", loaded_symbols["sweet_star"]),
+        ("chest", loaded_symbols["sweet_gift"]),
+        ("gem", loaded_symbols["olympus_gem"]),
     ]
-    icons_group = group("Icons")
+    icons_group = group("Glyphs")
     for name, img in icon_sources:
-        imageset(icons_group, "cf_icon_" + name, trim(img), max_side=220)
+        imageset(icons_group, "yule_icon_" + name, trim(img), max_side=224)
 
     # App icon: 1024x1024 RGB PNG without alpha from Icon.webp
     icon = load(EXTRA, "Icon.webp").resize((1024, 1024), Image.LANCZOS)
-    flat = Image.new("RGB", icon.size, (26, 6, 44))
+    flat = Image.new("RGB", icon.size, (14, 28, 38))
     flat.paste(icon, mask=icon.getchannel("A"))
     folder = os.path.join(OUT, "AppIcon.appiconset")
     os.makedirs(folder)
@@ -207,7 +193,6 @@ def main():
         },
     )
 
-    # Launch colour matched to the deep purple twilight of the loading screen
     folder = os.path.join(OUT, "LaunchTint.colorset")
     os.makedirs(folder)
     write_json(
@@ -218,14 +203,14 @@ def main():
                     "idiom": "universal",
                     "color": {
                         "color-space": "srgb",
-                        "components": {"red": "0.145", "green": "0.035", "blue": "0.245", "alpha": "1.000"},
+                        "components": {"red": "0.045", "green": "0.145", "blue": "0.195", "alpha": "1.000"},
                     },
                 }
             ],
             "info": {"version": 1, "author": "xcode"},
         },
     )
-    print("assets written to", OUT)
+    print("yule assets written to", OUT)
 
 
 if __name__ == "__main__":
