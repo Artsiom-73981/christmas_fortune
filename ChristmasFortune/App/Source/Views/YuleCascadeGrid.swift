@@ -15,10 +15,10 @@ final class CascadeGridView: UIView {
         clipsToBounds = true
         for idx in 0..<Matrix.cells {
             let box = UIView()
-            box.backgroundColor = Palette.night.withAlphaComponent(0.42)
-            box.layer.cornerRadius = 11
-            box.layer.borderWidth = 1.5
-            box.layer.borderColor = Palette.frost.withAlphaComponent(0.32).cgColor
+            box.backgroundColor = .clear
+            box.layer.cornerRadius = 8
+            box.layer.borderWidth = 0
+            box.layer.borderColor = UIColor.clear.cgColor
             addSubview(box)
             borders.append(box)
 
@@ -46,19 +46,21 @@ final class CascadeGridView: UIView {
     override func layoutSubviews() {
         super.layoutSubviews()
         lineCanvas.frame = bounds
-        let gap: CGFloat = 5
-        let cw = (bounds.width - gap * CGFloat(Matrix.cols - 1)) / CGFloat(Matrix.cols)
-        let ch = (bounds.height - gap * CGFloat(Matrix.rows - 1)) / CGFloat(Matrix.rows)
+        let colStarts: [CGFloat] = [0.0 / 890.0, 188.0 / 890.0, 366.0 / 890.0, 543.0 / 890.0, 716.0 / 890.0]
+        let colWidths: [CGFloat] = [175.0 / 890.0, 164.0 / 890.0, 161.0 / 890.0, 161.0 / 890.0, 174.0 / 890.0]
+        let ch = bounds.height / CGFloat(Matrix.rows)
         for c in 0..<Matrix.cols {
+            let cx = bounds.width * colStarts[c]
+            let cw = bounds.width * colWidths[c]
             for r in 0..<Matrix.rows {
                 let idx = Matrix.cell(c, r)
                 let rect = CGRect(
-                    x: CGFloat(c) * (cw + gap),
-                    y: CGFloat(r) * (ch + gap),
+                    x: cx,
+                    y: CGFloat(r) * ch,
                     width: cw, height: ch
-                )
+                ).insetBy(dx: 2, dy: 2)
                 borders[idx].frame = rect
-                cells[idx].frame = borders[idx].bounds.insetBy(dx: 3, dy: 3)
+                cells[idx].frame = borders[idx].bounds.insetBy(dx: cw * 0.05, dy: ch * 0.05)
             }
         }
     }
@@ -77,9 +79,9 @@ final class CascadeGridView: UIView {
     func clearHighlights() {
         lineCanvas.path = nil
         for box in borders {
-            box.layer.borderColor = Palette.frost.withAlphaComponent(0.32).cgColor
-            box.layer.borderWidth = 1.5
-            box.backgroundColor = Palette.night.withAlphaComponent(0.42)
+            box.layer.borderColor = UIColor.clear.cgColor
+            box.layer.borderWidth = 0
+            box.backgroundColor = .clear
         }
     }
 
@@ -183,9 +185,9 @@ final class CascadeGridView: UIView {
                 self.currentGrid = nextGrid
                 for idx in 0..<Matrix.cells {
                     let box = self.borders[idx]
-                    box.layer.borderColor = Palette.frost.withAlphaComponent(0.32).cgColor
-                    box.layer.borderWidth = 1.5
-                    box.backgroundColor = Palette.night.withAlphaComponent(0.42)
+                    box.layer.borderColor = UIColor.clear.cgColor
+                    box.layer.borderWidth = 0
+                    box.backgroundColor = .clear
                     let iv = self.cells[idx]
                     iv.image = TextVault.reel(nextGrid[idx])
                     if (cleared & (1 << idx)) != 0 {
@@ -239,5 +241,53 @@ final class CascadeGridView: UIView {
             for pt in pts.dropFirst() { bezier.addLine(to: pt) }
         }
         lineCanvas.path = bezier.cgPath
+    }
+}
+
+@objc(YuleStageFrameCompositeView)
+final class StageFrameCompositeView: UIView {
+    private let frameBack = UIImageView(image: TextVault.image(Prop.artFrameBack))
+    private let frameArt = UIImageView(image: TextVault.image(Prop.artFrame))
+    private let matrix: CascadeGridView
+
+    init(matrix: CascadeGridView) {
+        self.matrix = matrix
+        super.init(frame: .zero)
+        frameBack.contentMode = .scaleToFill
+        frameBack.isUserInteractionEnabled = false
+        frameArt.contentMode = .scaleToFill
+        frameArt.isUserInteractionEnabled = false
+        addSubview(frameBack)
+        addSubview(matrix)
+        addSubview(frameArt)
+    }
+
+    required init?(coder: NSCoder) { nil }
+
+    override func layoutSubviews() {
+        super.layoutSubviews()
+        guard bounds.width > 10, bounds.height > 10 else { return }
+        // Visible artwork inside 1106x1179 canvas spans x: 40..1066 (1026), y: 44..954 (910)
+        let visW: CGFloat = 1026.0
+        let visH: CGFloat = 910.0
+        let scale = min(bounds.width / visW, bounds.height / visH)
+        let drawW = visW * scale
+        let drawH = visH * scale
+        let visX = (bounds.width - drawW) * 0.5
+        let visY = (bounds.height - drawH) * 0.5
+        let artRect = CGRect(
+            x: visX - 40.0 * scale,
+            y: visY - 44.0 * scale,
+            width: 1106.0 * scale,
+            height: 1179.0 * scale
+        )
+        frameBack.frame = artRect
+        frameArt.frame = artRect
+        matrix.frame = CGRect(
+            x: artRect.minX + 108.0 * scale,
+            y: artRect.minY + 397.0 * scale,
+            width: 890.0 * scale,
+            height: 503.0 * scale
+        )
     }
 }

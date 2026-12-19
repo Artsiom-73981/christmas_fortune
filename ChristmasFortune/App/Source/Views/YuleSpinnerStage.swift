@@ -117,11 +117,10 @@ final class FestiveSpinnerPane: Screen {
             winPod.widthAnchor.constraint(equalTo: view.widthAnchor, multiplier: 0.92),
             winPod.heightAnchor.constraint(equalToConstant: 48),
 
-            stageFrame.topAnchor.constraint(equalTo: modeStrip.bottomAnchor, constant: 6),
-            stageFrame.bottomAnchor.constraint(equalTo: winPod.topAnchor, constant: -6),
+            stageFrame.topAnchor.constraint(equalTo: modeStrip.bottomAnchor, constant: 2),
+            stageFrame.bottomAnchor.constraint(equalTo: winPod.topAnchor, constant: -2),
             stageFrame.centerXAnchor.constraint(equalTo: view.centerXAnchor),
-            stageFrame.widthAnchor.constraint(equalTo: view.widthAnchor, multiplier: 0.95),
-            stageFrame.widthAnchor.constraint(lessThanOrEqualToConstant: 440),
+            stageFrame.widthAnchor.constraint(equalTo: view.widthAnchor, multiplier: 0.98),
         ])
 
         reloadHub(animated: false)
@@ -235,19 +234,7 @@ final class FestiveSpinnerPane: Screen {
     }
 
     private func buildStageFrame() -> UIView {
-        let holder = UIView()
-        let frameArt = UIImageView(image: TextVault.image(Prop.artFrame))
-        frameArt.contentMode = .scaleToFill
-        frameArt.cover(holder)
-
-        matrix.translatesAutoresizingMaskIntoConstraints = false
-        holder.addSubview(matrix)
-        NSLayoutConstraint.activate([
-            matrix.topAnchor.constraint(equalTo: holder.topAnchor, constant: 18),
-            holder.bottomAnchor.constraint(equalTo: matrix.bottomAnchor, constant: 18),
-            matrix.leadingAnchor.constraint(equalTo: holder.leadingAnchor, constant: 18),
-            holder.trailingAnchor.constraint(equalTo: matrix.trailingAnchor, constant: 18),
-        ])
+        let holder = StageFrameCompositeView(matrix: matrix)
 
         let tapReels = UITapGestureRecognizer(target: self, action: #selector(onReelTouchDown))
         holder.addGestureRecognizer(tapReels)
